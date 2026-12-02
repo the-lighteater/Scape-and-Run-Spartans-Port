@@ -10,9 +10,12 @@ import com.oblivioussp.spartanweaponry.api.trait.SpeedModifierWeaponTrait;
 import com.oblivioussp.spartanweaponry.api.trait.WeaponTrait;
 import com.oblivioussp.spartanweaponry.item.SwordBaseItem;
 import com.oblivioussp.spartanweaponry.util.WeaponArchetype;
+import dot.lighteater.srp_spartans.EvolutionData;
 import dot.lighteater.srp_spartans.SRPSpartans;
 import dot.lighteater.srp_spartans.custom.RecipeData;
+import dot.lighteater.srp_spartans.custom.WeaponAwakeningProvider;
 import dot.lighteater.srp_spartans.custom.WeaponConfig;
+import dot.lighteater.srp_spartans.custom.WeaponEvolutionProvider;
 import dot.lighteater.srp_spartans.traits.*;
 import krelox.spartantoolkit.SpartanAddon;
 import krelox.spartantoolkit.SpartanMaterial;
@@ -33,6 +36,7 @@ import net.minecraftforge.client.model.generators.ItemModelProvider;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.common.Tags;
 import net.minecraftforge.common.data.LanguageProvider;
+import net.minecraftforge.data.event.GatherDataEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -131,6 +135,8 @@ public class ModSpartanWeaponry extends SpartanAddon {
     public static final RegistryObject<Item> LIVING_GAUNTLET;
     public static final RegistryObject<Item> SENTIENT_GAUNTLET;
 
+    public static final RegistryObject<Item> EVOLUTION_CORE;
+
     public static final WeaponMaterial LIVING_GAUNTLET_MATERIAL;
     public static final WeaponMaterial SENTIENT_GAUNTLET_MATERIAL;
 
@@ -169,6 +175,23 @@ public class ModSpartanWeaponry extends SpartanAddon {
         bus.addListener(this::gatherData);
     }
 
+    @Override
+    public void gatherData(GatherDataEvent event) {
+        super.gatherData(event);
+
+        var generator = event.getGenerator();
+
+        generator.addProvider(
+                event.includeServer(),
+                new WeaponEvolutionProvider(generator.getPackOutput())
+        );
+
+        generator.addProvider(
+                event.includeServer(),
+                new WeaponAwakeningProvider(generator.getPackOutput())
+        );
+    }
+
     public static void register(IEventBus modEventBus) {
         LOGGER.info("Registering ModSpartanWeaponry with event bus...");
 
@@ -195,7 +218,6 @@ public class ModSpartanWeaponry extends SpartanAddon {
     @Override
     protected void addTranslations(LanguageProvider provider, Function<RegistryObject<?>, String> formatName) {
         super.addTranslations(provider, formatName);
-        LOGGER.info("Adding language translations...");
         provider.add(HARDENED_BONE_POLE.get(), "Hardened Bone Pole");
         provider.add(LONG_BLADE_FRAGMENT.get(), "Infectious Long Blade Fragment");
         provider.add(LIVING_NUCLEUS.get(), "Living Nucleus");
@@ -434,6 +456,9 @@ public class ModSpartanWeaponry extends SpartanAddon {
         SENTIENT_GAUNTLET = ITEMS.register("sentient_gauntlet",
                 () -> new SwordBaseItem(new Item.Properties(), SENTIENT_GAUNTLET_MATERIAL, WeaponArchetype.CESTUS,
                         2.0F, 1F, 3.5));
+
+        EVOLUTION_CORE = ITEMS.register("evolution_core",
+                () -> new Item(new Item.Properties().stacksTo(1).rarity(Rarity.RARE).fireResistant()));
 
         REDHOT_SPARTAN_TAB = registerTab(TABS, "srp_spartans", () -> {
             ItemStack stack = LIVING_NUCLEUS.get().asItem().getDefaultInstance();

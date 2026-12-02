@@ -2,14 +2,13 @@ package dot.lighteater.srp_spartans;
 
 import com.mojang.logging.LogUtils;
 
+import dot.lighteater.srp_spartans.custom.ModRecipes;
 import dot.lighteater.srp_spartans.effect.ModEffects;
 import dot.lighteater.srp_spartans.item.ModSpartanWeaponry;
-import dot.lighteater.srp_spartans.item.WeaponEvoTracker;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.AddReloadListenerEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.config.ModConfig;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import org.slf4j.Logger;
 
@@ -29,17 +28,16 @@ public class SRPSpartans
 
         ModSpartanWeaponry.register(FMLJavaModLoadingContext.get().getModEventBus());
 
-        WeaponEvoTracker.init();
-
         ModEffects.EFFECTS.register(modEventBus);
 
         MinecraftForge.EVENT_BUS.register(this);
 
+        ModRecipes.register(modEventBus);
+
         MinecraftForge.EVENT_BUS.addListener((AddReloadListenerEvent event) -> {
             event.addListener(new TraitDataLoader());
             event.addListener(new WeaponAttributeLoader());
+            event.addListener(new EvolutionConfigLoader());
         });
-
-        context.registerConfig(ModConfig.Type.SERVER, Config.SPEC);
     }
 }

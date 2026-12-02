@@ -63,8 +63,6 @@
   "tooltip.srp_spartans.trait.bleeding_1.desc": "Inflicts Bleed: Lose a percentage of your health.",
   "tooltip.srp_spartans.trait.bleeding_2.desc": "Inflicts Bleed: Lose a percentage of your health.",
   "tooltip.srp_spartans.trait.bleeding_3.desc": "Inflicts Bleed: Lose a percentage of your health.",
-  "tooltip.srp_spartans.trait.catapult": "Catapult",
-  "tooltip.srp_spartans.trait.catapult.desc": "Sends enemies flying",
   "tooltip.srp_spartans.trait.cloaking": "Cloaking",
   "tooltip.srp_spartans.trait.cloaking.desc": "Grants invisibility while crouching",
   "tooltip.srp_spartans.trait.corrosion": "Corrosion",
@@ -87,9 +85,5 @@
   "tooltip.srp_spartans.trait.virulent": "Virulent",
   "tooltip.srp_spartans.trait.virulent_1.desc": "Applies Virulent, increasing damage taken by 100% per level.",
   "tooltip.srp_spartans.trait.virulent_2.desc": "Applies Virulent, increasing damage taken by 100% per level.",
-  "tooltip.srp_spartans.trait.virulent_3.desc": "Applies Virulent, increasing damage taken by 100% per level.",
-  "effect.srp_spartans.bleeding": "Bleeding",
-  "effect.srp_spartans.corrosion": "Corrosion",
-  "effect.srp_spartans.virulent": "Virulent",
-  "effect.srp_spartans.rage": "Rage"
+  "tooltip.srp_spartans.trait.virulent_3.desc": "Applies Virulent, increasing damage taken by 100% per level."
 }

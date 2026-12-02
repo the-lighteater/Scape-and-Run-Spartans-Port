@@ -1,0 +1,12 @@
+{
+  "type": "srp_spartans:evolution_awakening",
+  "addition": {
+    "item": "srp_spartans:living_nucleus"
+  },
+  "base": {
+    "item": "spartanweaponry:diamond_javelin"
+  },
+  "template": {
+    "item": "srp_spartans:evolution_core"
+  }
+}
