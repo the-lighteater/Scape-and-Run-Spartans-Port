@@ -85,5 +85,11 @@
   "tooltip.srp_spartans.trait.virulent": "Virulent",
   "tooltip.srp_spartans.trait.virulent_1.desc": "Applies Virulent, increasing damage taken by 100% per level.",
   "tooltip.srp_spartans.trait.virulent_2.desc": "Applies Virulent, increasing damage taken by 100% per level.",
-  "tooltip.srp_spartans.trait.virulent_3.desc": "Applies Virulent, increasing damage taken by 100% per level."
+  "tooltip.srp_spartans.trait.virulent_3.desc": "Applies Virulent, increasing damage taken by 100% per level.",
+
+  "jei.srp_spartans.weapon_evolution": "Weapon Evolving",
+  "jei.srp_spartans.evolution_awakening": "Weapon Awakening",
+
+  "item.srp_spartans.evolution_core": "Evolution Core"
+
 }
